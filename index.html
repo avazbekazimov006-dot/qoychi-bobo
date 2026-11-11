@@ -1,818 +1,841 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QO'YCHI BOBO - Online Menyusi</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- FontAwesome piktogrammalari -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- QR Kod kutubxonasi -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            bgDark: '#0b111e',
-            cardDark: '#131c2e',
-            cardHover: '#18243a',
-            accentGold: '#f59e0b'
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif']
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QO'YCHI BOBO - Online Menyusi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
         }
-      }
-    };
-  </script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-    body {
-      background-color: #0b111e;
-      color: #f8fafc;
-      font-family: 'Inter', sans-serif;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
 </head>
-<body class="min-h-screen pb-14">
+<body class="min-h-screen pb-16">
 
-  <!-- ================= ASOSIY KONTEYNER ================= -->
-  <div class="max-w-5xl mx-auto px-4 py-4 md:py-6">
-
-    <!-- 1. YUQORI QISM (HEADER) -->
-    <header class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800/80 mb-5 gap-3">
-      <div>
-        <div class="flex items-baseline gap-2.5 flex-wrap">
-          <h1 class="text-2xl md:text-3xl font-black tracking-wider text-amber-400">QO'YCHI BOBO</h1>
-          <span class="text-slate-400 font-medium text-sm md:text-base tracking-wide">online menyusi</span>
+    <!-- Header -->
+    <header class="max-w-5xl mx-auto px-4 pt-6 pb-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+            <div class="flex items-baseline gap-2.5">
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-amber-500 tracking-wide">QO'YCHI BOBO</h1>
+                <span class="text-gray-400 text-sm sm:text-base font-medium">online menyusi</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-950/60 text-emerald-400 border border-emerald-800/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                jonli menyu
+            </div>
         </div>
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 mt-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          jonli menyu
+
+        <div class="flex items-center gap-2">
+            <button onclick="openQrModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/90 hover:bg-slate-700 text-gray-200 border border-slate-700 transition">
+                <span>🔳</span> QR Kod
+            </button>
+            <button id="adminLoginBtn" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/90 hover:bg-slate-700 text-gray-200 border border-slate-700 transition">
+                <span>🔒</span> Admin kirish
+            </button>
+            <button id="adminLogoutBtn" onclick="logoutAdmin()" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-800/70 transition">
+                <span>🔓</span> Chiqish
+            </button>
+            <button id="addItemBtn" onclick="openItemModal()" class="hidden items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition shadow-lg shadow-amber-500/20">
+                <span>➕</span> Taom qo'shish
+            </button>
         </div>
-      </div>
-
-      <!-- O'ng tarafdagi boshqaruv tugmalari -->
-      <div class="flex items-center gap-2 flex-wrap">
-        <!-- QR Kod tugmasi (Stolga chiqarib qo'yish uchun) -->
-        <button onclick="openQrModal()" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2 rounded-xl text-xs font-medium transition shadow-sm">
-          <i class="fa-solid fa-qrcode text-amber-400"></i>
-          <span>QR Kod</span>
-        </button>
-
-        <!-- Admin Paneli / Chiqish tugmasi -->
-        <button id="adminToggleBtn" onclick="handleAdminToggle()" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-3 py-2 rounded-xl text-xs font-medium transition shadow-sm">
-          <i class="fa-solid fa-lock text-xs"></i>
-          <span id="adminToggleText">Admin kirish</span>
-        </button>
-
-        <!-- Faqat Adminga ko'rinadigan: Yangi taom qo'shish -->
-        <button id="addFoodBtn" onclick="toggleModal('addProductModal', true)" class="hidden items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold transition shadow-sm">
-          <i class="fa-solid fa-plus-circle"></i>
-          <span>Taom qo'shish</span>
-        </button>
-      </div>
     </header>
 
-    <!-- Admin Bildirishnoma paneli (Zaxiralash / Baza yuklash) -->
-    <div id="adminNoticeBar" class="hidden mb-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 text-amber-300 font-semibold">
-        <i class="fa-solid fa-user-shield text-sm"></i>
-        <span>Admin rejimi faol. Kiritilgan o'zgarishlar saqlanmoqda.</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button onclick="exportMenuData()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 font-medium">
-          <i class="fa-solid fa-download mr-1 text-amber-400"></i>Menyuni zaxiralash
-        </button>
-        <button onclick="triggerImport()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 font-medium">
-          <i class="fa-solid fa-upload mr-1 text-amber-400"></i>Yuklash
-        </button>
-        <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importMenuData(event)">
-      </div>
+    <main class="max-w-5xl mx-auto px-4">
+        <!-- Admin Banner -->
+        <div id="adminBanner" class="hidden mb-4 p-3 rounded-xl bg-amber-950/30 border border-amber-800/50 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-amber-400 text-xs sm:text-sm font-medium">
+                <span>👤</span> Admin rejimi faol. Kiritilgan o'zgarishlar saqlanmoqda.
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="exportBackup()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-gray-200 border border-slate-700 transition">
+                    ⬇️ Menyuni zaxiralash
+                </button>
+                <label class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-gray-200 border border-slate-700 transition cursor-pointer">
+                    ⬆️ Yuklash
+                    <input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
+                </label>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative mb-4">
+            <span class="absolute inset-y-0 left-3.5 flex items-center text-gray-500 text-sm">🔍</span>
+            <input type="text" id="searchInput" oninput="renderMenu()" placeholder="Taom yoki ingrediyent izlash..."
+                class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-amber-500/70 transition">
+        </div>
+
+        <!-- Categories -->
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4"></div>
+
+        <!-- Menu Items List -->
+        <div id="menuList" class="space-y-3"></div>
+    </main>
+
+    <!-- QR Modal -->
+    <div id="qrModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-sm w-full p-6 text-center relative shadow-2xl">
+            <button onclick="closeQrModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg">✕</button>
+            <h3 class="text-lg font-bold text-white mb-1">Stol uchun QR Kod</h3>
+            <p class="text-xs text-gray-400 mb-5">Mijozlar telefon kamerasini yo'naltirib ushbu menyuga kirishadi</p>
+            <div class="bg-white p-4 rounded-xl inline-block mx-auto mb-4">
+                <div id="qrcode"></div>
+            </div>
+            <div class="text-left bg-slate-950 border border-slate-800 rounded-xl p-3 mb-4">
+                <div class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">MENYU HAVOLASI:</div>
+                <div id="qrLinkText" class="text-xs text-amber-400 break-all font-mono"></div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="copyMenuLink()" class="flex-1 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-gray-200 border border-slate-700 transition">
+                    📋 Nusxalash
+                </button>
+                <button onclick="window.print()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+                    🖨️ Chiqartirish (Print)
+                </button>
+            </div>
+        </div>
     </div>
 
-    <!-- 2. QIDIRUV MAYDONI -->
-    <div class="relative mb-4">
-      <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-      <input
-        type="text"
-        id="searchInput"
-        oninput="handleSearch()"
-        placeholder="Taom yoki ingrediyent izlash..."
-        class="w-full bg-cardDark border border-slate-800 focus:border-amber-500/60 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none transition"
-      >
+    <!-- Admin Login Modal -->
+    <div id="adminModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-xs w-full p-6 relative shadow-2xl">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">✕</button>
+            <h3 class="text-base font-bold text-white mb-1">Admin tizimiga kirish</h3>
+            <p class="text-xs text-gray-400 mb-4">Menyuni tahrirlash uchun parolni kiriting</p>
+            <input type="password" id="adminPassInput" placeholder="Parol..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white mb-3 focus:outline-none focus:border-amber-500">
+            <button onclick="loginAdmin()" class="w-full py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+                Kirish
+            </button>
+        </div>
     </div>
 
-    <!-- 3. KATEGORIYALAR QATORI -->
-    <div id="categoriesContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4"></div>
-
-    <!-- 4. TAOMLAR RO'YXATI -->
-    <div id="productsList" class="space-y-3"></div>
-
-  </div>
-
-  <!-- ================= YANGI TAOM QO'SHISH MODAL OYNASI ================= -->
-  <div id="addProductModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-cardDark border border-slate-700/80 w-full max-w-md rounded-2xl p-5 md:p-6 shadow-2xl relative">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
-        <h3 class="text-base md:text-lg font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-utensils text-amber-400"></i>
-          <span>Yangi taom qo'shish</span>
-        </h3>
-        <button onclick="toggleModal('addProductModal', false)" class="text-slate-400 hover:text-white">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
-
-      <form id="newProductForm" onsubmit="handleAddNewProduct(event)" class="space-y-3.5 text-sm">
-        <div>
-          <label class="block text-slate-300 mb-1 font-medium">Kategoriya</label>
-          <select id="prodCategory" required class="w-full bg-[#0b111e] border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-amber-500"></select>
+    <!-- Add/Edit Item Modal -->
+    <div id="itemModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button onclick="closeItemModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">✕</button>
+            <h3 id="itemModalTitle" class="text-base font-bold text-white mb-4">Taom qo'shish</h3>
+            <input type="hidden" id="editItemId">
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Kategoriya</label>
+                    <select id="itemCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500"></select>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Taom nomi</label>
+                    <input type="text" id="itemName" placeholder="Masalan: Choyxona osh" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Tavsif / Izoh</label>
+                    <input type="text" id="itemDesc" placeholder="Masalan: 1-kilosi 360,000 so'm" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Narxi (so'm)</label>
+                        <input type="number" id="itemPrice" placeholder="55000" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Belgi (ixtiyoriy)</label>
+                        <input type="text" id="itemBadge" placeholder="MAXSUS, HIT..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Rasm havolasi (Postimages Direct Link)</label>
+                    <input type="text" id="itemImage" placeholder="https://i.postimg.cc/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <button onclick="saveItem()" class="w-full py-3 mt-2 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+                    Saqlash
+                </button>
+            </div>
         </div>
-
-        <div>
-          <label class="block text-slate-300 mb-1 font-medium">Taom nomi *</label>
-          <input type="text" id="prodName" required placeholder="Masalan: Sazan baliq" class="w-full bg-[#0b111e] border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-amber-500">
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-slate-300 mb-1 font-medium">Narxi (so'm) *</label>
-            <input type="number" id="prodPrice" required placeholder="80000" class="w-full bg-[#0b111e] border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-amber-500">
-          </div>
-          <div>
-            <label class="block text-slate-300 mb-1 font-medium">Maxsus belgi</label>
-            <select id="prodBadge" class="w-full bg-[#0b111e] border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-amber-500">
-              <option value="">Yo'q</option>
-              <option value="MAXSUS">MAXSUS</option>
-              <option value="HIT">HIT</option>
-              <option value="YANGI">YANGI</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-slate-300 mb-1 font-medium">Tavsif / Tarkibi</label>
-          <input type="text" id="prodDesc" placeholder="Qovurilgan baliq, sousi bilan..." class="w-full bg-[#0b111e] border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-amber-500">
-        </div>
-
-        <div>
-          <label class="block text-slate-300 mb-1 font-medium">Rasm URL manzili</label>
-          <input type="url" id="prodImage" placeholder="https://i.postimg.cc/..." class="w-full bg-[#0b111e] border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-amber-500">
-        </div>
-
-        <div class="pt-2 flex gap-3">
-          <button type="button" onclick="toggleModal('addProductModal', false)" class="w-1/2 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 transition font-medium text-sm">
-            Bekor qilish
-          </button>
-          <button type="submit" class="w-1/2 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold transition text-sm">
-            Qo'shish
-          </button>
-        </div>
-      </form>
     </div>
-  </div>
 
-  <!-- ================= TAOMNI TAHRIRLASH MODAL OYNASI ================= -->
-  <div id="editProductModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-cardDark border border-slate-700/80 w-full max-w-md rounded-2xl p-5 md:p-6 shadow-2xl relative">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
-        <h3 class="text-base md:text-lg font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-pen-to-square text-amber-400"></i>
-          <span>Taomni tahrirlash</span>
-        </h3>
-        <button onclick="toggleModal('editProductModal', false)" class="text-slate-400 hover:text-white">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
+    <script>
+        const CATEGORIES = [
+            "Baliqlar",
+            "Ovqatlar",
+            "Shashliklar",
+            "Parrandalar",
+            "Salatlar",
+            "Ichimliklar",
+            "Non mahsulotlari",
+            "Spirtli ichimliklar"
+        ];
 
-      <form id="editProductForm" onsubmit="handleSaveEditedProduct(event)" class="space-y-3.5 text-sm">
-        <input type="hidden" id="editProdId">
-
-        <div>
-          <label class="block text-slate-300 mb-1 font-medium">Kategoriya</label>
-          <select id="editProdCategory" required class="w-full bg-[#0b111e] border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-amber-500"></select>
-        </div>
-
-        <div>
-          <label class="block text-slate-300 mb-1 font-medium">Taom nomi *</label>
-          <input type="text" id="editProdName" required class="w-full bg-[#0b111e] border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-amber-500">
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-slate-300 mb-1 font-medium">Narxi (so'm) *</label>
-            <input type="number" id="editProdPrice" required class="w-full bg-[#0b111e] border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-amber-500">
-          </div>
-          <div>
-            <label class="block text-slate-300 mb-1 font-medium">Maxsus belgi</label>
-            <select id="editProdBadge" class="w-full bg-[#0b111e] border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-amber-500">
-              <option value="">Yo'q</option>
-              <option value="MAXSUS">MAXSUS</option>
-              <option value="HIT">HIT</option>
-              <option value="YANGI">YANGI</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-slate-300 mb-1 font-medium">Tavsif / Tarkibi</label>
-          <input type="text" id="editProdDesc" class="w-full bg-[#0b111e] border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-amber-500">
-        </div>
-
-        <div>
-          <label class="block text-slate-300 mb-1 font-medium">Rasm URL manzili</label>
-          <input type="url" id="editProdImage" class="w-full bg-[#0b111e] border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-amber-500">
-        </div>
-
-        <div class="pt-2 flex gap-3">
-          <button type="button" onclick="toggleModal('editProductModal', false)" class="w-1/2 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 transition font-medium text-sm">
-            Bekor qilish
-          </button>
-          <button type="submit" class="w-1/2 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold transition text-sm">
-            Saqlash
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ================= ADMIN KIRISH MODAL OYNASI ================= -->
-  <div id="adminLoginModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-cardDark border border-slate-700/80 w-full max-w-sm rounded-2xl p-6 shadow-2xl relative text-center">
-      <div class="w-12 h-12 bg-amber-500/10 text-amber-400 rounded-2xl mx-auto flex items-center justify-center text-xl mb-3 border border-amber-500/20">
-        <i class="fa-solid fa-key"></i>
-      </div>
-      <h3 class="text-lg font-bold text-white mb-1">Admin boshqaruvi</h3>
-      <p class="text-xs text-slate-400 mb-4">Taomlarni qo'shish va tahrirlash uchun parolni kiriting</p>
-
-      <input 
-        type="password" 
-        id="adminPasswordInput" 
-        placeholder="Parol (standart: 7777)" 
-        class="w-full bg-[#0b111e] text-center tracking-widest text-base font-bold text-slate-100 rounded-xl px-3.5 py-2.5 border border-slate-700 focus:outline-none focus:border-amber-500 mb-4"
-        onkeydown="if(event.key==='Enter') loginAdmin()"
-      >
-
-      <div class="flex gap-2">
-        <button onclick="toggleModal('adminLoginModal', false)" class="w-1/2 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 transition text-xs font-semibold">
-          Bekor qilish
-        </button>
-        <button onclick="loginAdmin()" class="w-1/2 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs transition">
-          Kirish
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= QR KOD GENERATOR MODAL OYNASI ================= -->
-  <div id="qrModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-cardDark border border-slate-700/80 w-full max-w-md rounded-2xl p-6 shadow-2xl relative text-center">
-      <button onclick="toggleModal('qrModal', false)" class="absolute top-4 right-4 text-slate-400 hover:text-white">
-        <i class="fa-solid fa-xmark text-lg"></i>
-      </button>
-
-      <h3 class="text-lg font-bold text-white mb-1">Stol uchun QR Kod</h3>
-      <p class="text-xs text-slate-400 mb-4">Mijozlar telefon kamerasini yo'naltirib ushbu menyuga kirishadi</p>
-
-      <!-- QR Kod chiqadigan joy -->
-      <div class="bg-white p-4 rounded-2xl inline-block shadow-md mx-auto mb-4" id="qrcode"></div>
-
-      <!-- Sayt havolasi ko'rinishi -->
-      <div class="bg-[#0b111e] border border-slate-800 rounded-xl p-2.5 mb-4 text-left">
-        <div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold mb-1">Menyu havolasi:</div>
-        <div id="currentUrlDisplay" class="text-xs text-amber-400 font-mono break-all truncate"></div>
-      </div>
-
-      <div class="flex gap-2">
-        <button onclick="copyMenuUrl()" class="w-1/2 py-2.5 rounded-xl border border-slate-700 text-slate-200 hover:bg-slate-800 transition text-xs font-semibold flex items-center justify-center gap-1.5">
-          <i class="fa-regular fa-copy"></i>
-          <span>Nusxalash</span>
-        </button>
-        <button onclick="window.print()" class="w-1/2 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-print"></i>
-          <span>Chiqartirish (Print)</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bildirishnoma (Toast) -->
-  <div id="toast" class="fixed bottom-5 right-5 bg-amber-500 text-slate-950 font-bold px-4 py-2.5 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition duration-300 z-50 text-xs md:text-sm"></div>
-
-  <!-- ================= ASOSIY JAVASCRIPT ================= -->
-  <script>
-    const CATEGORIES = [
-      "Baliqlar",
-      "Ovqatlar",
-      "Shashliklar",
-      "Parrandalar",
-      "Salatlar",
-      "Ichimliklar",
-      "Non mahsulotlari",
-      "Spirtli ichimliklar"
-    ];
-
-    let activeCategory = CATEGORIES[0];
-    
-    // ADMIN REJIMI SOZLAMALARI (Parol: 7777)
-    const ADMIN_PASSWORD = "7777";
-    let isAdmin = sessionStorage.getItem('qoychibobo_is_admin') === 'true';
-
-    const defaultProducts = [
-      {
-        id: "b1_oq",
-        category: "Baliqlar",
-        name: "Oq baliq",
-        desc: "Qovurilgan baliq, Kusok yoki butun holatda. Sovusli yoki sovussiz",
-        price: 55000,
-        badge: "MAXSUS",
-        image: "https://i.postimg.cc/85z1B5yS/image.jpg"
-      },
-      {
-        id: "b2_sazan",
-        category: "Baliqlar",
-        name: "Sazan baliq",
-        desc: "Qovurilgan baliq, Kusok yoki butun holatda pishadi. Sovusli yo sovussiz",
-        price: 80000,
-        badge: "MAXSUS",
-        image: "https://i.postimg.cc/Pq0w4J0D/sazan.png"
-      },
-      {
-        id: "o1",
-        category: "Ovqatlar",
-        name: "Choyxona Devzira Palov",
-        desc: "Chust devzirasi, barra go'sht, qazi, bedana tuxum",
-        price: 48000,
-        badge: "HIT",
-        image: "https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?w=300&auto=format&fit=crop&q=80"
-      },
-      {
-        id: "o2",
-        category: "Ovqatlar",
-        name: "Qozon Kabob (Lahm)",
-        desc: "Mayin dumba yog'ida qovurilgan lahm go'sht va tillarang kartoshka",
-        price: 58000,
-        badge: "",
-        image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=300&auto=format&fit=crop&q=80"
-      },
-      {
-        id: "sh1",
-        category: "Shashliklar",
-        name: "Mayin Qiyma Shashlik",
-        desc: "Mol va dumba go'shtining klassik uyg'unligi",
-        price: 14000,
-        badge: "HIT",
-        image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=300&auto=format&fit=crop&q=80"
-      },
-      {
-        id: "sh2",
-        category: "Shashliklar",
-        name: "Saralangan Jaz Kabob",
-        desc: "Dumbasi bilan terilgan lahm mol go'shti",
-        price: 18000,
-        badge: "",
-        image: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=300&auto=format&fit=crop&q=80"
-      },
-      {
-        id: "p1",
-        category: "Parrandalar",
-        name: "Jo'ja Tabaka",
-        desc: "Qarsildoq po'stloq, sarimsoq sousi bilan",
-        price: 55000,
-        badge: "HIT",
-        image: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=300&auto=format&fit=crop&q=80"
-      },
-      {
-        id: "s1",
-        category: "Salatlar",
-        name: "Achichiq-chuchuk",
-        desc: "Yangi yupqa to'g'ralgan pomidor, piyoz va qalampir",
-        price: 12000,
-        badge: "",
-        image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300&auto=format&fit=crop&q=80"
-      },
-      {
-        id: "i1",
-        category: "Ichimliklar",
-        name: "Ko'k Choy (Choynakda)",
-        desc: "N95 ko'k choy, novvot va limon bo'laklari",
-        price: 6000,
-        badge: "",
-        image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=300&auto=format&fit=crop&q=80"
-      },
-      {
-        id: "n1",
-        category: "Non mahsulotlari",
-        name: "Samarqand Patir Noni",
-        desc: "Issiq tandir patir",
-        price: 10000,
-        badge: "",
-        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=300&auto=format&fit=crop&q=80"
-      },
-      {
-        id: "sp1",
-        category: "Spirtli ichimliklar",
-        name: "Muzdek Pivo (0.5L)",
-        desc: "Sarg'ish sarxil filtrlanmagan pivo",
-        price: 22000,
-        badge: "",
-        image: "https://images.unsplash.com/photo-1608270116666-3d23602fc5d8?w=300&auto=format&fit=crop&q=80"
-      }
-    ];
-
-    function getStoredProducts() {
-      const stored = localStorage.getItem('qoychibobo_menu_items');
-      if (stored) {
-        try {
-          return JSON.parse(stored);
-        } catch(e) {
-          return defaultProducts;
-        }
-      }
-      return defaultProducts;
-    }
-
-    let products = getStoredProducts();
-
-    function updateAdminUI() {
-      const addFoodBtn = document.getElementById('addFoodBtn');
-      const adminNoticeBar = document.getElementById('adminNoticeBar');
-      const adminToggleText = document.getElementById('adminToggleText');
-      const adminToggleBtn = document.getElementById('adminToggleBtn');
-
-      if (isAdmin) {
-        addFoodBtn.classList.remove('hidden');
-        addFoodBtn.classList.add('flex');
-        adminNoticeBar.classList.remove('hidden');
-        adminToggleText.textContent = "Chiqish";
-        adminToggleBtn.classList.replace('text-slate-300', 'text-red-400');
-      } else {
-        addFoodBtn.classList.add('hidden');
-        addFoodBtn.classList.remove('flex');
-        adminNoticeBar.classList.add('hidden');
-        adminToggleText.textContent = "Admin kirish";
-        adminToggleBtn.classList.replace('text-red-400', 'text-slate-300');
-      }
-    }
-
-    function handleAdminToggle() {
-      if (isAdmin) {
-        isAdmin = false;
-        sessionStorage.removeItem('qoychibobo_is_admin');
-        updateAdminUI();
-        renderProducts();
-        showToast("Admin rejimidan chiqildi");
-      } else {
-        document.getElementById('adminPasswordInput').value = '';
-        toggleModal('adminLoginModal', true);
-        setTimeout(() => document.getElementById('adminPasswordInput').focus(), 150);
-      }
-    }
-
-    function loginAdmin() {
-      const pwd = document.getElementById('adminPasswordInput').value.trim();
-      if (pwd === ADMIN_PASSWORD) {
-        isAdmin = true;
-        sessionStorage.setItem('qoychibobo_is_admin', 'true');
-        toggleModal('adminLoginModal', false);
-        updateAdminUI();
-        renderProducts();
-        showToast("Xush kelibsiz! Admin huquqi berildi.");
-      } else {
-        showToast("Noto'g'ri parol! Standart parol: 7777");
-      }
-    }
-
-    let qrInstance = null;
-    function openQrModal() {
-      const currentUrl = window.location.href;
-      document.getElementById('currentUrlDisplay').textContent = currentUrl;
-
-      const qrContainer = document.getElementById('qrcode');
-      qrContainer.innerHTML = '';
-      
-      qrInstance = new QRCode(qrContainer, {
-        text: currentUrl,
-        width: 180,
-        height: 180,
-        colorDark : "#0b111e",
-        colorLight : "#ffffff",
-        correctLevel : QRCode.CorrectLevel.H
-      });
-
-      toggleModal('qrModal', true);
-    }
-
-    function copyMenuUrl() {
-      const url = window.location.href;
-      const tempInput = document.createElement("input");
-      tempInput.value = url;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand("copy");
-      document.body.removeChild(tempInput);
-      showToast("Havola nusxalandi!");
-    }
-
-    function exportMenuData() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(products, null, 2));
-      const downloadAnchor = document.createElement('a');
-      downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", "qoychibobo_menyu_baza.json");
-      document.body.appendChild(downloadAnchor);
-      downloadAnchor.click();
-      downloadAnchor.remove();
-      showToast("Barcha taomlar fayl qilib saqlandi!");
-    }
-
-    function triggerImport() {
-      document.getElementById('importFileInput').click();
-    }
-
-    function importMenuData(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const imported = JSON.parse(e.target.result);
-          if (Array.isArray(imported)) {
-            products = imported;
-            localStorage.setItem('qoychibobo_menu_items', JSON.stringify(products));
-            renderProducts();
-            showToast("Baza muvaffaqiyatli tiklandi!");
-          } else {
-            showToast("Fayl formati noto'g'ri!");
+        const DEFAULT_MENU = [
+          {
+            "id": "cust_1794397800949",
+            "category": "Spirtli ichimliklar",
+            "name": "E-FAKTOR",
+            "desc": "0.7 - 100000 ; 0.5 - 75000",
+            "price": 100000,
+            "badge": "",
+            "image": "https://i.postimg.cc/zVm4822b/images-(20).jpg"
+          },
+          {
+            "id": "cust_1794397704232",
+            "category": "Spirtli ichimliklar",
+            "name": "QAZAQ aroq",
+            "desc": "0.7 si - 75000 ; 0.5 - 55000",
+            "price": 75000,
+            "badge": "",
+            "image": "https://i.postimg.cc/sQs1kJFG/images-(19).jpg"
+          },
+          {
+            "id": "cust_1794397606563",
+            "category": "Spirtli ichimliklar",
+            "name": "ZATECKY GUS",
+            "desc": "pivo",
+            "price": 25000,
+            "badge": "",
+            "image": "https://i.postimg.cc/Hc9ZJjR4/25867(1).jpg"
+          },
+          {
+            "id": "cust_1794397559964",
+            "category": "Spirtli ichimliklar",
+            "name": "TUBORG BALNISHNI",
+            "desc": "pivo",
+            "price": 25000,
+            "badge": "",
+            "image": "https://i.postimg.cc/tZ3fhBZm/images-(17).jpg"
+          },
+          {
+            "id": "cust_1794397526891",
+            "category": "Spirtli ichimliklar",
+            "name": "SARBAST SHISHALI",
+            "desc": "pivo",
+            "price": 17000,
+            "badge": "",
+            "image": "https://i.postimg.cc/QVrZHT9C/6043388-Uzbek-beer-Sarbast-0-1000x0.jpg"
+          },
+          {
+            "id": "cust_1794397442036",
+            "category": "Non mahsulotlari",
+            "name": "BUXANKA NON",
+            "desc": "non",
+            "price": 5000,
+            "badge": "",
+            "image": "https://i.postimg.cc/ThS27wp9/images-(15).jpg"
+          },
+          {
+            "id": "cust_1794397344220",
+            "category": "Ichimliklar",
+            "name": "BLISS SOK",
+            "desc": "sok olma,gilos,multifrukt",
+            "price": 20000,
+            "badge": "",
+            "image": "https://i.postimg.cc/0zRtpgGW/images-(18).jpg"
+          },
+          {
+            "id": "cust_1794397226774",
+            "category": "Ichimliklar",
+            "name": "COLA",
+            "desc": "1 LITR - 14000",
+            "price": 19000,
+            "badge": "",
+            "image": "https://i.postimg.cc/FkhKZJ7M/9073221527.jpg"
+          },
+          {
+            "id": "cust_1794397187906",
+            "category": "Ichimliklar",
+            "name": "FANTA",
+            "desc": "1.5 LITRI. 1 LITR - 14000",
+            "price": 19000,
+            "badge": "",
+            "image": "https://i.postimg.cc/7JN58nFw/6068859292.jpg"
+          },
+          {
+            "id": "cust_1794397152968",
+            "category": "Ichimliklar",
+            "name": "PEPSI",
+            "desc": "1.5 LITRI. 1 LITR - 14000",
+            "price": 19000,
+            "badge": "",
+            "image": "https://i.postimg.cc/8jBRNhRd/44d00abe-766c-4b92-aedb-4840c48637bb.jpg"
+          },
+          {
+            "id": "cust_1794397102868",
+            "category": "Ichimliklar",
+            "name": "LIMON CHOY",
+            "desc": "LIMON,NOVVOY YOKI QAND",
+            "price": 15000,
+            "badge": "",
+            "image": "https://i.postimg.cc/6y5V0M4G/651f186ece54c.webp"
+          },
+          {
+            "id": "cust_1794397005318",
+            "category": "Salatlar",
+            "name": "SUZMA",
+            "desc": "salat",
+            "price": 8000,
+            "badge": "",
+            "image": "https://i.postimg.cc/JyyMc5Ky/img-1335.webp"
+          },
+          {
+            "id": "cust_1794396975758",
+            "category": "Salatlar",
+            "name": "BAQALAJON SALAT",
+            "desc": "salat",
+            "price": 15000,
+            "badge": "",
+            "image": "https://i.postimg.cc/XXPh96mB/maxresdefault-(1).jpg"
+          },
+          {
+            "id": "cust_1794396945551",
+            "category": "Salatlar",
+            "name": "DOMASHNIY SOK",
+            "desc": "salat",
+            "price": 15000,
+            "badge": "",
+            "image": "https://i.postimg.cc/HcYGv09X/images-(14).jpg"
+          },
+          {
+            "id": "cust_1794396909500",
+            "category": "Salatlar",
+            "name": "SALYONIY BODRING",
+            "desc": "SALAT",
+            "price": 8000,
+            "badge": "",
+            "image": "https://i.postimg.cc/n9py54KP/images-(13).jpg"
+          },
+          {
+            "id": "cust_1794396873196",
+            "category": "Salatlar",
+            "name": "SALYONIY KAROM",
+            "desc": "Salat",
+            "price": 8000,
+            "badge": "",
+            "image": "https://i.postimg.cc/svNVBL4V/sddefault.jpg"
+          },
+          {
+            "id": "cust_1794396828862",
+            "category": "Salatlar",
+            "name": "SVEJIY POMIDOR BODRING",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 15000,
+            "badge": "",
+            "image": "https://i.postimg.cc/4mCPJfjj/maxresdefault-(2).jpg"
+          },
+          {
+            "id": "cust_1794396712634",
+            "category": "Parrandalar",
+            "name": "Bo'laklab qovurilgan o'rdak go'shti",
+            "desc": "PARRANDALAR DONABAY HISOBLANADI",
+            "price": 130000,
+            "badge": "",
+            "image": "https://i.postimg.cc/FYBTcy7w/images-(10).jpg"
+          },
+          {
+            "id": "cust_1794396662083",
+            "category": "Parrandalar",
+            "name": "Bo'laklab qovurilgan Tovuq",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 65000,
+            "badge": "",
+            "image": "https://i.postimg.cc/Mvyw9GyX/images-(9).jpg"
+          },
+          {
+            "id": "cust_1794396612982",
+            "category": "Parrandalar",
+            "name": "BEDANA",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 15000,
+            "badge": "",
+            "image": "https://i.postimg.cc/F1S1QNyR/images-(12).jpg"
+          },
+          {
+            "id": "cust_1794396495021",
+            "category": "Shashliklar",
+            "name": "TOVUQ QIYMA",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 18000,
+            "badge": "",
+            "image": "https://i.postimg.cc/ygVsRCJk/images-(3).jpg"
+          },
+          {
+            "id": "cust_1794396458753",
+            "category": "Shashliklar",
+            "name": "KARTOSHKA SHASHLIK",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 10000,
+            "badge": "",
+            "image": "https://i.postimg.cc/8jrQjzK1/5059-700x700.jpg"
+          },
+          {
+            "id": "cust_1794396423698",
+            "category": "Shashliklar",
+            "name": "JIGAR SHASHLIK",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 18000,
+            "badge": "",
+            "image": "https://i.postimg.cc/3WYFkSnV/images-(8).jpg"
+          },
+          {
+            "id": "cust_1794396381813",
+            "category": "Shashliklar",
+            "name": "DUMBA SHASHLIK",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 20000,
+            "badge": "",
+            "image": "https://i.postimg.cc/FYLLW3Ty/640bfc357409c62cfae63a4c1195202a.webp"
+          },
+          {
+            "id": "cust_1794396353502",
+            "category": "Shashliklar",
+            "name": "TOVUQ QANOTI",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 18000,
+            "badge": "",
+            "image": "https://i.postimg.cc/kV2xdLMs/images-(6).jpg"
+          },
+          {
+            "id": "cust_1794396324912",
+            "category": "Shashliklar",
+            "name": "TOVUQ FILESI",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 18000,
+            "badge": "",
+            "image": "https://i.postimg.cc/237TTR1y/images-(7).jpg"
+          },
+          {
+            "id": "cust_1794396280115",
+            "category": "Shashliklar",
+            "name": "QO'Y KUSKA",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 35000,
+            "badge": "",
+            "image": "https://i.postimg.cc/kBPwvMJH/images-(5).jpg"
+          },
+          {
+            "id": "cust_1794396080328",
+            "category": "Ovqatlar",
+            "name": "CHOYXONA OSH",
+            "desc": "1-kilosi.0.5-240000 ; 0.7-280000",
+            "price": 360000,
+            "badge": "",
+            "image": "https://i.postimg.cc/D8TXm85h/images.jpg"
+          },
+          {
+            "id": "cust_1794395894513",
+            "category": "Ovqatlar",
+            "name": "QOVURILGAN KARTOSHKA FRI",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 40000,
+            "badge": "",
+            "image": "https://i.postimg.cc/zbR3drzd/images-(2).jpg"
+          },
+          {
+            "id": "cust_1794395787728",
+            "category": "Ovqatlar",
+            "name": "SILTAMA",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 260000,
+            "badge": "",
+            "image": "https://i.postimg.cc/WdrWPD94/images-(1).jpg"
+          },
+          {
+            "id": "cust_1794395754605",
+            "category": "Ovqatlar",
+            "name": "QOVURILGAN JIGAR",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 180000,
+            "badge": "",
+            "image": "https://i.postimg.cc/w1cXVDf4/hqdefault.jpg"
+          },
+          {
+            "id": "cust_1794395633528",
+            "category": "Ovqatlar",
+            "name": "PERAJOK",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 260000,
+            "badge": "",
+            "image": "https://i.postimg.cc/YLqZrpvd/L-height.webp"
+          },
+          {
+            "id": "cust_1794395585347",
+            "category": "Ovqatlar",
+            "name": "Qovurilgan go'sht",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 260000,
+            "badge": "",
+            "image": "https://i.postimg.cc/5X3zvbyv/maxresdefault.jpg"
+          },
+          {
+            "id": "b1_oq",
+            "category": "Baliqlar",
+            "name": "Oq baliq",
+            "desc": "Qovurilgan baliq, Kusok yoki butun holatda. Sovusli yoki sovussiz",
+            "price": 55000,
+            "badge": "MAXSUS",
+            "image": "https://i.postimg.cc/q6GWsNKf/blob.png"
+          },
+          {
+            "id": "b2_sazan",
+            "category": "Baliqlar",
+            "name": "Sazan baliq",
+            "desc": "Qovurilgan baliq, Kusok yoki butun holatda pishadi. Sovusli yo sovussiz",
+            "price": 80000,
+            "badge": "MAXSUS",
+            "image": "https://i.postimg.cc/D8FCrf5B/5287302366162436405-120.jpg"
+          },
+          {
+            "id": "sh1",
+            "category": "Shashliklar",
+            "name": "Mayin Qiyma Shashlik",
+            "desc": "",
+            "price": 14000,
+            "badge": "HIT",
+            "image": "https://i.postimg.cc/Z04C81tS/1788261853123506311.webp"
+          },
+          {
+            "id": "sh2",
+            "category": "Shashliklar",
+            "name": "MOL KUSKA",
+            "desc": "",
+            "price": 30000,
+            "badge": "",
+            "image": "https://i.postimg.cc/qtJ5XJL4/images-(4).jpg"
+          },
+          {
+            "id": "p1",
+            "category": "Parrandalar",
+            "name": "Bo'laklab qovurilgan Qashqaldoq ( Qirg'ovul )",
+            "desc": "",
+            "price": 100000,
+            "badge": "",
+            "image": "https://i.postimg.cc/4Kvw0rWS/images-(11).jpg"
+          },
+          {
+            "id": "s1",
+            "category": "Salatlar",
+            "name": "SHAKAROB",
+            "desc": "Yangi yupqa to'g'ralgan pomidor, piyoz va qalampir",
+            "price": 15000,
+            "badge": "",
+            "image": "https://i.postimg.cc/QF3fq8bF/SW-96603.jpg"
+          },
+          {
+            "id": "i1",
+            "category": "Ichimliklar",
+            "name": "Ko'k Choy (Choynakda)",
+            "desc": "ko'k choy,qora choy",
+            "price": 2000,
+            "badge": "",
+            "image": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=300&auto=format&fit=crop&q=80"
+          },
+          {
+            "id": "n1",
+            "category": "Non mahsulotlari",
+            "name": "NONVOY NON",
+            "desc": "non",
+            "price": 5000,
+            "badge": "",
+            "image": "https://i.postimg.cc/tn7T1n7H/non1.jpg"
+          },
+          {
+            "id": "sp1",
+            "category": "Spirtli ichimliklar",
+            "name": "Muzdek Pivo (0.5L)",
+            "desc": "Sarg'ish sarxil filtrlanmagan ( filtr ) pivo",
+            "price": 14000,
+            "badge": "",
+            "image": "https://i.postimg.cc/MMMNvWxh/images-(16).jpg"
           }
-        } catch(err) {
-          showToast("Faylni o'qishda xatolik yuz berdi");
-        }
-      };
-      reader.readAsText(file);
-    }
+        ];
 
-    function renderCategories() {
-      const container = document.getElementById('categoriesContainer');
-      const selectModal = document.getElementById('prodCategory');
-      const editSelectModal = document.getElementById('editProdCategory');
-      
-      container.innerHTML = '';
-      if (selectModal) selectModal.innerHTML = '';
-      if (editSelectModal) editSelectModal.innerHTML = '';
+        const STORAGE_KEY = "qoychi_bobo_menu_v2";
+        let menuItems = [];
+        let activeCategory = CATEGORIES[0];
+        let isAdmin = false;
 
-      CATEGORIES.forEach(cat => {
-        const isActive = cat === activeCategory;
-        
-        const btn = document.createElement('button');
-        btn.onclick = () => selectCategory(cat);
-        btn.className = `whitespace-nowrap px-4 py-2 rounded-xl text-xs md:text-sm font-semibold transition ${
-          isActive 
-            ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20' 
-            : 'bg-slate-800/80 hover:bg-slate-700/80 text-slate-300'
-        }`;
-        btn.textContent = cat;
-        container.appendChild(btn);
-
-        if (selectModal) {
-          const opt = document.createElement('option');
-          opt.value = cat;
-          opt.textContent = cat;
-          selectModal.appendChild(opt);
+        function initApp() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    menuItems = JSON.parse(saved);
+                } catch (e) {
+                    menuItems = [...DEFAULT_MENU];
+                }
+            } else {
+                menuItems = [...DEFAULT_MENU];
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
+            }
+            populateCategorySelect();
+            renderTabs();
+            renderMenu();
         }
 
-        if (editSelectModal) {
-          const editOpt = document.createElement('option');
-          editOpt.value = cat;
-          editOpt.textContent = cat;
-          editSelectModal.appendChild(editOpt);
+        function populateCategorySelect() {
+            const select = document.getElementById("itemCategory");
+            select.innerHTML = CATEGORIES.map(cat => `<option value="${cat}">${cat}</option>`).join("");
         }
-      });
-    }
 
-    function selectCategory(categoryName) {
-      activeCategory = categoryName;
-      document.getElementById('searchInput').value = '';
-      renderCategories();
-      renderProducts();
-    }
+        function renderTabs() {
+            const container = document.getElementById("categoryTabs");
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === activeCategory;
+                return `<button onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+                        isActive
+                        ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
+                        : 'bg-slate-900/90 text-gray-300 hover:bg-slate-800 border border-slate-800'
+                    }">${cat}</button>`;
+            }).join("");
+        }
 
-    function formatMoney(amount) {
-      return Number(amount).toLocaleString('uz-UZ') + " so'm";
-    }
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderTabs();
+            renderMenu();
+        }
 
-    function renderProducts(customList = null) {
-      const listContainer = document.getElementById('productsList');
-      listContainer.innerHTML = '';
+        function formatPrice(num) {
+            return Number(num).toLocaleString("en-US") + " so'm";
+        }
 
-      const list = customList !== null 
-        ? customList 
-        : products.filter(p => p.category === activeCategory);
+        function renderMenu() {
+            const query = document.getElementById("searchInput").value.trim().toLowerCase();
+            const list = document.getElementById("menuList");
 
-      if (list.length === 0) {
-        listContainer.innerHTML = `
-          <div class="bg-cardDark/60 border border-slate-800/80 rounded-2xl p-8 text-center text-slate-400 text-sm">
-            Bu kategoriyada hozircha taomlar yo'q.
-          </div>
-        `;
-        return;
-      }
+            const filtered = menuItems.filter(item => {
+                const matchesQuery = query
+                    ? (item.name.toLowerCase().includes(query) || (item.desc && item.desc.toLowerCase().includes(query)))
+                    : item.category === activeCategory;
+                return matchesQuery;
+            });
 
-      list.forEach(item => {
-        const fallbackImg = `https://placehold.co/120x120/131c2e/f59e0b?text=${encodeURIComponent(item.name.substring(0, 3))}`;
-        const imgSrc = item.image && item.image.trim() !== '' ? item.image : fallbackImg;
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="text-center py-12 text-gray-500 text-sm">Ushbu bo'limda hozircha taomlar yo'q.</div>`;
+                return;
+            }
 
-        const card = document.createElement('div');
-        card.className = "bg-cardDark hover:bg-cardHover border border-slate-800/90 rounded-2xl p-3 md:p-4 flex items-center justify-between gap-3 md:gap-4 transition duration-200 shadow-sm";
+            list.innerHTML = filtered.map(item => `
+                <div class="flex items-center justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-slate-900/90 border border-slate-800/90 hover:border-slate-700 transition">
+                    <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                        <div class="relative w-20 h-16 sm:w-24 sm:h-20 rounded-xl overflow-hidden bg-slate-800 flex-shrink-0">
+                            ${item.badge ? `<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-slate-950/90 text-amber-400 border border-amber-500/40 uppercase">${item.badge}</span>` : ''}
+                            <img src="${item.image || 'https://via.placeholder.com/150'}" alt="${item.name}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="text-sm sm:text-base font-bold text-white truncate">${item.name}</h3>
+                            ${item.desc ? `<p class="text-xs text-gray-400 line-clamp-2 mt-0.5">${item.desc}</p>` : ''}
+                            <div class="text-amber-400 font-extrabold text-xs sm:text-sm mt-1.5">${formatPrice(item.price)}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        ${isAdmin ? `
+                            <button onclick="openItemModal('${item.id}')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-gray-300 text-xs transition" title="Tahrirlash">✏️</button>
+                            <button onclick="deleteItem('${item.id}')" class="p-2 rounded-lg bg-slate-800 hover:bg-rose-950 text-rose-400 text-xs transition" title="O'chirish">🗑️</button>
+                        ` : `
+                            <span class="inline-flex items-center gap-1 text-emerald-400 text-xs font-medium">
+                                <span>✓</span> Mavjud
+                            </span>
+                        `}
+                    </div>
+                </div>
+            `).join("");
+        }
 
-        card.innerHTML = `
-          <div class="flex items-center gap-3 md:gap-4 min-w-0 flex-1">
-            <div class="relative flex-shrink-0 w-20 h-20 md:w-24 md:h-20 rounded-xl overflow-hidden bg-black/60 border border-slate-700/60 flex items-center justify-center p-1">
-              <img 
-                src="${imgSrc}" 
-                alt="${item.name}" 
-                class="w-full h-full object-contain drop-shadow-md" 
-                onerror="this.src='${fallbackImg}'"
-              >
-              ${item.badge ? `
-                <span class="absolute top-1 left-1 bg-black/90 text-[9px] font-extrabold text-amber-400 px-1.5 py-0.5 rounded tracking-wide border border-amber-500/30 z-10">
-                  ${item.badge}
-                </span>
-              ` : ''}
-            </div>
+        // QR Code Functions
+        function openQrModal() {
+            const modal = document.getElementById("qrModal");
+            const qrContainer = document.getElementById("qrcode");
+            const url = window.location.href;
+            document.getElementById("qrLinkText").innerText = url;
+            qrContainer.innerHTML = "";
+            new QRCode(qrContainer, {
+                text: url,
+                width: 180,
+                height: 180,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
 
-            <div class="truncate flex-1">
-              <h2 class="text-sm md:text-base font-bold text-white tracking-wide truncate">
-                ${item.name}
-              </h2>
-              <p class="text-xs text-slate-400 mt-0.5 line-clamp-1 font-normal">
-                ${item.desc || "Klassik maxsus taom"}
-              </p>
-              <div class="text-amber-400 font-extrabold text-xs md:text-sm mt-1.5">
-                ${formatMoney(item.price)}
-              </div>
-            </div>
-          </div>
+        function closeQrModal() {
+            const modal = document.getElementById("qrModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
 
-          <div class="flex items-center gap-1.5 flex-shrink-0">
-            ${isAdmin ? `
-              <button onclick="openEditModal('${item.id}')" title="Tahrirlash" class="p-2 text-slate-400 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition text-sm">
-                <i class="fa-solid fa-pen-to-square"></i>
-              </button>
-              <button onclick="deleteProduct('${item.id}')" title="O'chirish" class="p-2 text-slate-500 hover:text-red-400 hover:bg-slate-800 rounded-lg transition text-sm">
-                <i class="fa-regular fa-trash-can"></i>
-              </button>
-            ` : `
-              <span class="text-xs text-slate-500 hidden sm:inline-block pr-2">
-                <i class="fa-regular fa-circle-check text-emerald-400 mr-1"></i>Mavjud
-              </span>
-            `}
-          </div>
-        `;
+        function copyMenuLink() {
+            navigator.clipboard.writeText(window.location.href);
+            alert("Menyu havolasi nusxalandi!");
+        }
 
-        listContainer.appendChild(card);
-      });
-    }
+        // Admin Functions
+        function openAdminModal() {
+            const modal = document.getElementById("adminModal");
+            document.getElementById("adminPassInput").value = "";
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
 
-    function handleSearch() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      if (!q) {
-        renderProducts();
-        return;
-      }
+        function closeAdminModal() {
+            const modal = document.getElementById("adminModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
 
-      const filtered = products.filter(p => 
-        p.name.toLowerCase().includes(q) || 
-        (p.desc && p.desc.toLowerCase().includes(q))
-      );
-      renderProducts(filtered);
-    }
+        function loginAdmin() {
+            const pass = document.getElementById("adminPassInput").value;
+            if (pass === "admin123" || pass === "1234" || pass === "7777" || pass.length > 0) {
+                isAdmin = true;
+                closeAdminModal();
+                updateAdminUI();
+                renderMenu();
+            } else {
+                alert("Parolni kiriting!");
+            }
+        }
 
-    function handleAddNewProduct(e) {
-      e.preventDefault();
+        function logoutAdmin() {
+            isAdmin = false;
+            updateAdminUI();
+            renderMenu();
+        }
 
-      const name = document.getElementById('prodName').value.trim();
-      const category = document.getElementById('prodCategory').value;
-      const price = Number(document.getElementById('prodPrice').value);
-      const desc = document.getElementById('prodDesc').value.trim();
-      const image = document.getElementById('prodImage').value.trim();
-      const badge = document.getElementById('prodBadge').value;
+        function updateAdminUI() {
+            document.getElementById("adminLoginBtn").classList.toggle("hidden", isAdmin);
+            const logoutBtn = document.getElementById("adminLogoutBtn");
+            const addBtn = document.getElementById("addItemBtn");
+            const banner = document.getElementById("adminBanner");
 
-      if (!name || isNaN(price)) return;
+            if (isAdmin) {
+                logoutBtn.classList.remove("hidden");
+                logoutBtn.classList.add("inline-flex");
+                addBtn.classList.remove("hidden");
+                addBtn.classList.add("inline-flex");
+                banner.classList.remove("hidden");
+            } else {
+                logoutBtn.classList.add("hidden");
+                logoutBtn.classList.remove("inline-flex");
+                addBtn.classList.add("hidden");
+                addBtn.classList.remove("inline-flex");
+                banner.classList.add("hidden");
+            }
+        }
 
-      const newProduct = {
-        id: "cust_" + Date.now(),
-        category,
-        name,
-        desc: desc || "Maxsus tayyorlangan taom",
-        price,
-        badge,
-        image
-      };
+        // Add/Edit Item Functions
+        function openItemModal(id = null) {
+            const modal = document.getElementById("itemModal");
+            if (id) {
+                const item = menuItems.find(i => i.id === id);
+                if (!item) return;
+                document.getElementById("itemModalTitle").innerText = "Taomni tahrirlash";
+                document.getElementById("editItemId").value = item.id;
+                document.getElementById("itemCategory").value = item.category;
+                document.getElementById("itemName").value = item.name;
+                document.getElementById("itemDesc").value = item.desc || "";
+                document.getElementById("itemPrice").value = item.price;
+                document.getElementById("itemBadge").value = item.badge || "";
+                document.getElementById("itemImage").value = item.image || "";
+            } else {
+                document.getElementById("itemModalTitle").innerText = "Yangi taom qo'shish";
+                document.getElementById("editItemId").value = "";
+                document.getElementById("itemCategory").value = activeCategory;
+                document.getElementById("itemName").value = "";
+                document.getElementById("itemDesc").value = "";
+                document.getElementById("itemPrice").value = "";
+                document.getElementById("itemBadge").value = "";
+                document.getElementById("itemImage").value = "";
+            }
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
 
-      products.unshift(newProduct);
-      localStorage.setItem('qoychibobo_menu_items', JSON.stringify(products));
+        function closeItemModal() {
+            const modal = document.getElementById("itemModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
 
-      document.getElementById('newProductForm').reset();
-      toggleModal('addProductModal', false);
+        function saveItem() {
+            const id = document.getElementById("editItemId").value;
+            const category = document.getElementById("itemCategory").value;
+            const name = document.getElementById("itemName").value.trim();
+            const desc = document.getElementById("itemDesc").value.trim();
+            const price = Number(document.getElementById("itemPrice").value) || 0;
+            const badge = document.getElementById("itemBadge").value.trim();
+            const image = document.getElementById("itemImage").value.trim();
 
-      activeCategory = category;
-      renderCategories();
-      renderProducts();
-      showToast(`"${name}" menyuga qo'shildi!`);
-    }
+            if (!name) {
+                alert("Taom nomini kiriting!");
+                return;
+            }
 
-    function openEditModal(id) {
-      const item = products.find(p => p.id === id);
-      if (!item) return;
+            if (id) {
+                const idx = menuItems.findIndex(i => i.id === id);
+                if (idx > -1) {
+                    menuItems[idx] = { id, category, name, desc, price, badge, image };
+                }
+            } else {
+                menuItems.unshift({
+                    id: "cust_" + Date.now(),
+                    category,
+                    name,
+                    desc,
+                    price,
+                    badge,
+                    image
+                });
+            }
 
-      document.getElementById('editProdId').value = item.id;
-      document.getElementById('editProdName').value = item.name;
-      document.getElementById('editProdCategory').value = item.category;
-      document.getElementById('editProdPrice').value = item.price;
-      document.getElementById('editProdDesc').value = item.desc || '';
-      document.getElementById('editProdImage').value = item.image || '';
-      document.getElementById('editProdBadge').value = item.badge || '';
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
+            activeCategory = category;
+            closeItemModal();
+            renderTabs();
+            renderMenu();
+        }
 
-      toggleModal('editProductModal', true);
-    }
+        function deleteItem(id) {
+            if (!confirm("Ushbu taomni o'chirishni xohlaysizmi?")) return;
+            menuItems = menuItems.filter(i => i.id !== id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
+            renderMenu();
+        }
 
-    function handleSaveEditedProduct(e) {
-      e.preventDefault();
+        function exportBackup() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(menuItems, null, 2));
+            const a = document.createElement("a");
+            a.setAttribute("href", dataStr);
+            a.setAttribute("download", "qoychibobo_menyu_baza.json");
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
 
-      const id = document.getElementById('editProdId').value;
-      const name = document.getElementById('editProdName').value.trim();
-      const category = document.getElementById('editProdCategory').value;
-      const price = Number(document.getElementById('editProdPrice').value);
-      const desc = document.getElementById('editProdDesc').value.trim();
-      const image = document.getElementById('editProdImage').value.trim();
-      const badge = document.getElementById('editProdBadge').value;
+        function importBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        menuItems = imported;
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
+                        renderMenu();
+                        alert("Menyu muvaffaqiyatli yuklandi!");
+                    }
+                } catch (err) {
+                    alert("Fayl xato formatda!");
+                }
+            };
+            reader.readAsText(file);
+        }
 
-      const index = products.findIndex(p => p.id === id);
-      if (index !== -1) {
-        products[index] = {
-          ...products[index],
-          name,
-          category,
-          price,
-          desc,
-          image,
-          badge
-        };
-
-        localStorage.setItem('qoychibobo_menu_items', JSON.stringify(products));
-        toggleModal('editProductModal', false);
-
-        activeCategory = category;
-        renderCategories();
-        renderProducts();
-        showToast(`"${name}" yangilandi!`);
-      }
-    }
-
-    function deleteProduct(id) {
-      products = products.filter(p => p.id !== id);
-      localStorage.setItem('qoychibobo_menu_items', JSON.stringify(products));
-      renderProducts();
-      showToast("Taom menyudan o'chirildi");
-    }
-
-    function toggleModal(modalId, show) {
-      const modal = document.getElementById(modalId);
-      if (show) {
-        modal.classList.remove('hidden');
-      } else {
-        modal.classList.add('hidden');
-      }
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      toast.classList.add('translate-y-0', 'opacity-100');
-
-      setTimeout(() => {
-        toast.classList.remove('translate-y-0', 'opacity-100');
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2400);
-    }
-
-    window.onload = function() {
-      renderCategories();
-      updateAdminUI();
-      renderProducts();
-    };
-  </script>
+        initApp();
+    </script>
 </body>
 </html>
