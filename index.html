@@ -126,7 +126,7 @@
         </div>
 
         <div class="relative w-full max-w-lg h-80 sm:h-96 bg-slate-950 border border-slate-800 rounded-2xl overflow-auto flex items-center justify-center p-2">
-            <img id="zoomImage" src="" alt="Taom rasmi" referrerpolicy="no-referrer" class="max-h-full max-w-full object-contain rounded-xl select-none">
+            <img id="zoomImage" referrerpolicy="no-referrer" src="" alt="Taom rasmi" class="max-h-full max-w-full object-contain rounded-xl select-none">
         </div>
 
         <p id="zoomDesc" class="text-xs sm:text-sm text-gray-300 mt-3 text-center max-w-md"></p>
@@ -174,7 +174,7 @@
             <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">✕</button>
             <h3 class="text-base font-bold text-white mb-1">Admin tizimiga kirish</h3>
             <p class="text-xs text-gray-400 mb-4">Menyuni tahrirlash uchun parolni kiriting</p>
-            <input type="password" id="adminPassInput" onkeydown="if(event.key==='Enter') loginAdmin()" placeholder="Parol..."
+            <input type="password" id="adminPassInput" placeholder="Parol..."
                 class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white mb-3 focus:outline-none focus:border-amber-500">
             <button onclick="loginAdmin()" class="w-full py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
                 Kirish
@@ -216,8 +216,8 @@
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs text-gray-400 mb-1">Rasm havolasi (Direct Link)</label>
-                    <input type="text" id="itemImage" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500">
+                    <label class="block text-xs text-gray-400 mb-1">Rasm havolasi (Postimages Direct Link)</label>
+                    <input type="text" id="itemImage" placeholder="https://i.postimg.cc/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500">
                 </div>
                 <button onclick="saveItem()" class="w-full py-3 mt-2 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
                     Saqlash
@@ -227,17 +227,6 @@
     </div>
 
     <script>
-        // Internet past bo'lganda yoki noto'g'ri rasm kiritilganda chiquvchi AA brendli zaxira rasm
-        const FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
-            <svg xmlns="http://www.w3.org/2000/svg" width="300" height="240" viewBox="0 0 300 240">
-                <rect width="300" height="240" fill="#111827"/>
-                <circle cx="150" cy="100" r="40" fill="#050505" stroke="#eab308" stroke-width="2.5"/>
-                <text x="150" y="114" font-family="Georgia, serif" font-size="32" font-weight="bold" fill="#eab308" text-anchor="middle">AA</text>
-                <text x="150" y="175" font-family="sans-serif" font-size="15" font-weight="bold" fill="#fbbf24" text-anchor="middle">QO'YCHI BOBO</text>
-                <text x="150" y="196" font-family="sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">Maxsus taom</text>
-            </svg>
-        `);
-
         // Kategoriyalar tartibi: 1. Ovqatlar, 2. Shashliklar, 3. Baliqlar
         const CATEGORIES = [
             "Ovqatlar",
@@ -250,332 +239,7 @@
             "Spirtli ichimliklar"
         ];
 
-        // 100% barcha telefon va brauzerlarda xatosiz ochiladigan rasmlar bazasi
         const DEFAULT_MENU = [
-          {
-            "id": "cust_1794396080328",
-            "category": "Ovqatlar",
-            "name": "CHOYXONA OSH",
-            "desc": "1-kilosi.0.5-240000 ; 0.7-280000",
-            "price": 360000,
-            "badge": "",
-            "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Uzbek_plov.jpg?width=600"
-          },
-          {
-            "id": "cust_1794395894513",
-            "category": "Ovqatlar",
-            "name": "QOVURILGAN KARTOSHKA FRI",
-            "desc": "Maxsus tayyorlangan taom",
-            "price": 40000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794395787728",
-            "category": "Ovqatlar",
-            "name": "SILTAMA",
-            "desc": "Maxsus tayyorlangan taom",
-            "price": 260000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1544025162-d76694265947?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794395754605",
-            "category": "Ovqatlar",
-            "name": "QOVURILGAN JIGAR",
-            "desc": "Maxsus tayyorlangan taom",
-            "price": 180000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794395633528",
-            "category": "Ovqatlar",
-            "name": "PERAJOK",
-            "desc": "Maxsus tayyorlangan taom",
-            "price": 260000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794395585347",
-            "category": "Ovqatlar",
-            "name": "Qovurilgan go'sht",
-            "desc": "Maxsus tayyorlangan taom",
-            "price": 260000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1558030006-450675393462?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "sh1",
-            "category": "Shashliklar",
-            "name": "Mayin Qiyma Shashlik",
-            "desc": "",
-            "price": 14000,
-            "badge": "HIT",
-            "image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "sh2",
-            "category": "Shashliklar",
-            "name": "MOL KUSKA",
-            "desc": "",
-            "price": 30000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794396280115",
-            "category": "Shashliklar",
-            "name": "QO'Y KUSKA",
-            "desc": "Maxsus tayyorlangan taom",
-            "price": 35000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794396324912",
-            "category": "Shashliklar",
-            "name": "TOVUQ FILESI",
-            "desc": "Maxsus tayyorlangan taom",
-            "price": 18000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794396353502",
-            "category": "Shashliklar",
-            "name": "TOVUQ QANOTI",
-            "desc": "Maxsus tayyorlangan taom",
-            "price": 18000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794396381813",
-            "category": "Shashliklar",
-            "name": "DUMBA SHASHLIK",
-            "desc": "Maxsus tayyorlangan taom",
-            "price": 20000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1558030006-450675393462?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794396423698",
-            "category": "Shashliklar",
-            "name": "JIGAR SHASHLIK",
-            "desc": "Maxsus tayyorlangan taom",
-            "price": 18000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1544025162-d76694265947?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794396458753",
-            "category": "Shashliklar",
-            "name": "KARTOSHKA SHASHLIK",
-            "desc": "Maxsus tayyorlangan taom",
-            "price": 10000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794396495021",
-            "category": "Shashliklar",
-            "name": "TOVUQ QIYMA",
-            "desc": "Maxsus tayyorlangan taom",
-            "price": 18000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "b1_oq",
-            "category": "Baliqlar",
-            "name": "Oq baliq",
-            "desc": "Qovurilgan baliq, Kusok yoki butun holatda. Sovusli yoki sovussiz",
-            "price": 55000,
-            "badge": "MAXSUS",
-            "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "b2_sazan",
-            "category": "Baliqlar",
-            "name": "Sazan baliq",
-            "desc": "Qovurilgan baliq, Kusok yoki butun holatda pishadi. Sovusli yo sovussiz",
-            "price": 80000,
-            "badge": "MAXSUS",
-            "image": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794396712634",
-            "category": "Parrandalar",
-            "name": "Bo'laklab qovurilgan o'rdak go'shti",
-            "desc": "PARRANDALAR DONABAY HISOBLANADI",
-            "price": 130000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1518492104633-130d0cc84637?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794396662083",
-            "category": "Parrandalar",
-            "name": "Bo'laklab qovurilgan Tovuq",
-            "desc": "Maxsus tayyorlangan taom",
-            "price": 65000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794396612982",
-            "category": "Parrandalar",
-            "name": "BEDANA",
-            "desc": "Maxsus tayyorlangan taom",
-            "price": 15000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "p1",
-            "category": "Parrandalar",
-            "name": "Bo'laklab qovurilgan Qashqaldoq ( Qirg'ovul )",
-            "desc": "",
-            "price": 100000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1594221708779-94832f4320d1?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "s1",
-            "category": "Salatlar",
-            "name": "SHAKAROB",
-            "desc": "Yangi yupqa to'g'ralgan pomidor, piyoz va qalampir",
-            "price": 15000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794396828862",
-            "category": "Salatlar",
-            "name": "SVEJIY POMIDOR BODRING",
-            "desc": "Maxsus tayyorlangan taom",
-            "price": 15000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794396873196",
-            "category": "Salatlar",
-            "name": "SALYONIY KAROM",
-            "desc": "Salat",
-            "price": 8000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1625938144755-652e08e359b7?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794396909500",
-            "category": "Salatlar",
-            "name": "SALYONIY BODRING",
-            "desc": "SALAT",
-            "price": 8000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1589621316382-008455b857cd?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794396945551",
-            "category": "Salatlar",
-            "name": "DOMASHNIY SOK",
-            "desc": "salat",
-            "price": 15000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794396975758",
-            "category": "Salatlar",
-            "name": "BAQALAJON SALAT",
-            "desc": "salat",
-            "price": 15000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794397005318",
-            "category": "Salatlar",
-            "name": "SUZMA",
-            "desc": "salat",
-            "price": 8000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "i1",
-            "category": "Ichimliklar",
-            "name": "Ko'k Choy (Choynakda)",
-            "desc": "ko'k choy,qora choy",
-            "price": 2000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794397102868",
-            "category": "Ichimliklar",
-            "name": "LIMON CHOY",
-            "desc": "LIMON,NOVVOY YOKI QAND",
-            "price": 15000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794397152968",
-            "category": "Ichimliklar",
-            "name": "PEPSI",
-            "desc": "1.5 LITRI. 1 LITR - 14000",
-            "price": 19000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794397187906",
-            "category": "Ichimliklar",
-            "name": "FANTA",
-            "desc": "1.5 LITRI. 1 LITR - 14000",
-            "price": 19000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794397226774",
-            "category": "Ichimliklar",
-            "name": "COLA",
-            "desc": "1 LITR - 14000",
-            "price": 19000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794397344220",
-            "category": "Ichimliklar",
-            "name": "BLISS SOK",
-            "desc": "sok olma,gilos,multifrukt",
-            "price": 20000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "n1",
-            "category": "Non mahsulotlari",
-            "name": "NONVOY NON",
-            "desc": "non",
-            "price": 5000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&auto=format&fit=crop&q=80"
-          },
-          {
-            "id": "cust_1794397442036",
-            "category": "Non mahsulotlari",
-            "name": "BUXANKA NON",
-            "desc": "non",
-            "price": 5000,
-            "badge": "",
-            "image": "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=500&auto=format&fit=crop&q=80"
-          },
           {
             "id": "cust_1794397800949",
             "category": "Spirtli ichimliklar",
@@ -583,7 +247,7 @@
             "desc": "0.7 - 100000 ; 0.5 - 75000",
             "price": 100000,
             "badge": "",
-            "image": "https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=500&auto=format&fit=crop&q=80"
+            "image": "https://i.postimg.cc/zVm4822b/images-(20).jpg"
           },
           {
             "id": "cust_1794397704232",
@@ -592,7 +256,7 @@
             "desc": "0.7 si - 75000 ; 0.5 - 55000",
             "price": 75000,
             "badge": "",
-            "image": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500&auto=format&fit=crop&q=80"
+            "image": "https://i.postimg.cc/sQs1kJFG/images-(19).jpg"
           },
           {
             "id": "cust_1794397606563",
@@ -601,7 +265,7 @@
             "desc": "pivo",
             "price": 25000,
             "badge": "",
-            "image": "https://images.unsplash.com/photo-1608270586620-248524c67de9?w=500&auto=format&fit=crop&q=80"
+            "image": "https://i.postimg.cc/Hc9ZJjR4/25867(1).jpg"
           },
           {
             "id": "cust_1794397559964",
@@ -610,7 +274,7 @@
             "desc": "pivo",
             "price": 25000,
             "badge": "",
-            "image": "https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=500&auto=format&fit=crop&q=80"
+            "image": "https://i.postimg.cc/tZ3fhBZm/images-(17).jpg"
           },
           {
             "id": "cust_1794397526891",
@@ -619,7 +283,331 @@
             "desc": "pivo",
             "price": 17000,
             "badge": "",
-            "image": "https://images.unsplash.com/photo-1571613316887-6f8d5cbf7ef7?w=500&auto=format&fit=crop&q=80"
+            "image": "https://i.postimg.cc/QVrZHT9C/6043388-Uzbek-beer-Sarbast-0-1000x0.jpg"
+          },
+          {
+            "id": "cust_1794397442036",
+            "category": "Non mahsulotlari",
+            "name": "BUXANKA NON",
+            "desc": "non",
+            "price": 5000,
+            "badge": "",
+            "image": "https://i.postimg.cc/ThS27wp9/images-(15).jpg"
+          },
+          {
+            "id": "cust_1794397344220",
+            "category": "Ichimliklar",
+            "name": "BLISS SOK",
+            "desc": "sok olma,gilos,multifrukt",
+            "price": 20000,
+            "badge": "",
+            "image": "https://i.postimg.cc/0zRtpgGW/images-(18).jpg"
+          },
+          {
+            "id": "cust_1794397226774",
+            "category": "Ichimliklar",
+            "name": "COLA",
+            "desc": "1 LITR - 14000",
+            "price": 19000,
+            "badge": "",
+            "image": "https://i.postimg.cc/FkhKZJ7M/9073221527.jpg"
+          },
+          {
+            "id": "cust_1794397187906",
+            "category": "Ichimliklar",
+            "name": "FANTA",
+            "desc": "1.5 LITRI. 1 LITR - 14000",
+            "price": 19000,
+            "badge": "",
+            "image": "https://i.postimg.cc/7JN58nFw/6068859292.jpg"
+          },
+          {
+            "id": "cust_1794397152968",
+            "category": "Ichimliklar",
+            "name": "PEPSI",
+            "desc": "1.5 LITRI. 1 LITR - 14000",
+            "price": 19000,
+            "badge": "",
+            "image": "https://i.postimg.cc/8jBRNhRd/44d00abe-766c-4b92-aedb-4840c48637bb.jpg"
+          },
+          {
+            "id": "cust_1794397102868",
+            "category": "Ichimliklar",
+            "name": "LIMON CHOY",
+            "desc": "LIMON,NOVVOY YOKI QAND",
+            "price": 15000,
+            "badge": "",
+            "image": "https://i.postimg.cc/6y5V0M4G/651f186ece54c.webp"
+          },
+          {
+            "id": "cust_1794397005318",
+            "category": "Salatlar",
+            "name": "SUZMA",
+            "desc": "salat",
+            "price": 8000,
+            "badge": "",
+            "image": "https://i.postimg.cc/JyyMc5Ky/img-1335.webp"
+          },
+          {
+            "id": "cust_1794396975758",
+            "category": "Salatlar",
+            "name": "BAQALAJON SALAT",
+            "desc": "salat",
+            "price": 15000,
+            "badge": "",
+            "image": "https://i.postimg.cc/XXPh96mB/maxresdefault-(1).jpg"
+          },
+          {
+            "id": "cust_1794396945551",
+            "category": "Salatlar",
+            "name": "DOMASHNIY SOK",
+            "desc": "salat",
+            "price": 15000,
+            "badge": "",
+            "image": "https://i.postimg.cc/HcYGv09X/images-(14).jpg"
+          },
+          {
+            "id": "cust_1794396909500",
+            "category": "Salatlar",
+            "name": "SALYONIY BODRING",
+            "desc": "SALAT",
+            "price": 8000,
+            "badge": "",
+            "image": "https://i.postimg.cc/n9py54KP/images-(13).jpg"
+          },
+          {
+            "id": "cust_1794396873196",
+            "category": "Salatlar",
+            "name": "SALYONIY KAROM",
+            "desc": "Salat",
+            "price": 8000,
+            "badge": "",
+            "image": "https://i.postimg.cc/svNVBL4V/sddefault.jpg"
+          },
+          {
+            "id": "cust_1794396828862",
+            "category": "Salatlar",
+            "name": "SVEJIY POMIDOR BODRING",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 15000,
+            "badge": "",
+            "image": "https://i.postimg.cc/4mCPJfjj/maxresdefault-(2).jpg"
+          },
+          {
+            "id": "cust_1794396712634",
+            "category": "Parrandalar",
+            "name": "Bo'laklab qovurilgan o'rdak go'shti",
+            "desc": "PARRANDALAR DONABAY HISOBLANADI",
+            "price": 130000,
+            "badge": "",
+            "image": "https://i.postimg.cc/FYBTcy7w/images-(10).jpg"
+          },
+          {
+            "id": "cust_1794396662083",
+            "category": "Parrandalar",
+            "name": "Bo'laklab qovurilgan Tovuq",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 65000,
+            "badge": "",
+            "image": "https://i.postimg.cc/Mvyw9GyX/images-(9).jpg"
+          },
+          {
+            "id": "cust_1794396612982",
+            "category": "Parrandalar",
+            "name": "BEDANA",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 15000,
+            "badge": "",
+            "image": "https://i.postimg.cc/F1S1QNyR/images-(12).jpg"
+          },
+          {
+            "id": "cust_1794396495021",
+            "category": "Shashliklar",
+            "name": "TOVUQ QIYMA",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 18000,
+            "badge": "",
+            "image": "https://i.postimg.cc/ygVsRCJk/images-(3).jpg"
+          },
+          {
+            "id": "cust_1794396458753",
+            "category": "Shashliklar",
+            "name": "KARTOSHKA SHASHLIK",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 10000,
+            "badge": "",
+            "image": "https://i.postimg.cc/8jrQjzK1/5059-700x700.jpg"
+          },
+          {
+            "id": "cust_1794396423698",
+            "category": "Shashliklar",
+            "name": "JIGAR SHASHLIK",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 18000,
+            "badge": "",
+            "image": "https://i.postimg.cc/3WYFkSnV/images-(8).jpg"
+          },
+          {
+            "id": "cust_1794396381813",
+            "category": "Shashliklar",
+            "name": "DUMBA SHASHLIK",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 20000,
+            "badge": "",
+            "image": "https://i.postimg.cc/FYLLW3Ty/640bfc357409c62cfae63a4c1195202a.webp"
+          },
+          {
+            "id": "cust_1794396353502",
+            "category": "Shashliklar",
+            "name": "TOVUQ QANOTI",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 18000,
+            "badge": "",
+            "image": "https://i.postimg.cc/kV2xdLMs/images-(6).jpg"
+          },
+          {
+            "id": "cust_1794396324912",
+            "category": "Shashliklar",
+            "name": "TOVUQ FILESI",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 18000,
+            "badge": "",
+            "image": "https://i.postimg.cc/237TTR1y/images-(7).jpg"
+          },
+          {
+            "id": "cust_1794396280115",
+            "category": "Shashliklar",
+            "name": "QO'Y KUSKA",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 35000,
+            "badge": "",
+            "image": "https://i.postimg.cc/kBPwvMJH/images-(5).jpg"
+          },
+          {
+            "id": "cust_1794396080328",
+            "category": "Ovqatlar",
+            "name": "CHOYXONA OSH",
+            "desc": "1-kilosi.0.5-240000 ; 0.7-280000",
+            "price": 360000,
+            "badge": "",
+            "image": "https://i.postimg.cc/D8TXm85h/images.jpg"
+          },
+          {
+            "id": "cust_1794395894513",
+            "category": "Ovqatlar",
+            "name": "QOVURILGAN KARTOSHKA FRI",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 40000,
+            "badge": "",
+            "image": "https://i.postimg.cc/zbR3drzd/images-(2).jpg"
+          },
+          {
+            "id": "cust_1794395787728",
+            "category": "Ovqatlar",
+            "name": "SILTAMA",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 260000,
+            "badge": "",
+            "image": "https://i.postimg.cc/WdrWPD94/images-(1).jpg"
+          },
+          {
+            "id": "cust_1794395754605",
+            "category": "Ovqatlar",
+            "name": "QOVURILGAN JIGAR",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 180000,
+            "badge": "",
+            "image": "https://i.postimg.cc/w1cXVDf4/hqdefault.jpg"
+          },
+          {
+            "id": "cust_1794395633528",
+            "category": "Ovqatlar",
+            "name": "PERAJOK",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 260000,
+            "badge": "",
+            "image": "https://i.postimg.cc/YLqZrpvd/L-height.webp"
+          },
+          {
+            "id": "cust_1794395585347",
+            "category": "Ovqatlar",
+            "name": "Qovurilgan go'sht",
+            "desc": "Maxsus tayyorlangan taom",
+            "price": 260000,
+            "badge": "",
+            "image": "https://i.postimg.cc/5X3zvbyv/maxresdefault.jpg"
+          },
+          {
+            "id": "b1_oq",
+            "category": "Baliqlar",
+            "name": "Oq baliq",
+            "desc": "Qovurilgan baliq, Kusok yoki butun holatda. Sovusli yoki sovussiz",
+            "price": 55000,
+            "badge": "MAXSUS",
+            "image": "https://i.postimg.cc/q6GWsNKf/blob.png"
+          },
+          {
+            "id": "b2_sazan",
+            "category": "Baliqlar",
+            "name": "Sazan baliq",
+            "desc": "Qovurilgan baliq, Kusok yoki butun holatda pishadi. Sovusli yo sovussiz",
+            "price": 80000,
+            "badge": "MAXSUS",
+            "image": "https://i.postimg.cc/D8FCrf5B/5287302366162436405-120.jpg"
+          },
+          {
+            "id": "sh1",
+            "category": "Shashliklar",
+            "name": "Mayin Qiyma Shashlik",
+            "desc": "",
+            "price": 14000,
+            "badge": "HIT",
+            "image": "https://i.postimg.cc/Z04C81tS/1788261853123506311.webp"
+          },
+          {
+            "id": "sh2",
+            "category": "Shashliklar",
+            "name": "MOL KUSKA",
+            "desc": "",
+            "price": 30000,
+            "badge": "",
+            "image": "https://i.postimg.cc/qtJ5XJL4/images-(4).jpg"
+          },
+          {
+            "id": "p1",
+            "category": "Parrandalar",
+            "name": "Bo'laklab qovurilgan Qashqaldoq ( Qirg'ovul )",
+            "desc": "",
+            "price": 100000,
+            "badge": "",
+            "image": "https://i.postimg.cc/4Kvw0rWS/images-(11).jpg"
+          },
+          {
+            "id": "s1",
+            "category": "Salatlar",
+            "name": "SHAKAROB",
+            "desc": "Yangi yupqa to'g'ralgan pomidor, piyoz va qalampir",
+            "price": 15000,
+            "badge": "",
+            "image": "https://i.postimg.cc/QF3fq8bF/SW-96603.jpg"
+          },
+          {
+            "id": "i1",
+            "category": "Ichimliklar",
+            "name": "Ko'k Choy (Choynakda)",
+            "desc": "ko'k choy,qora choy",
+            "price": 2000,
+            "badge": "",
+            "image": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=300&auto=format&fit=crop&q=80"
+          },
+          {
+            "id": "n1",
+            "category": "Non mahsulotlari",
+            "name": "NONVOY NON",
+            "desc": "non",
+            "price": 5000,
+            "badge": "",
+            "image": "https://i.postimg.cc/tn7T1n7H/non1.jpg"
           },
           {
             "id": "sp1",
@@ -628,11 +616,11 @@
             "desc": "Sarg'ish sarxil filtrlanmagan ( filtr ) pivo",
             "price": 14000,
             "badge": "",
-            "image": "https://images.unsplash.com/photo-1566633806327-68e152aaf26d?w=500&auto=format&fit=crop&q=80"
+            "image": "https://i.postimg.cc/MMMNvWxh/images-(16).jpg"
           }
         ];
 
-        const STORAGE_KEY = "qoychi_bobo_menu_v6";
+        const STORAGE_KEY = "qoychi_bobo_menu_v3";
         let menuItems = [];
         let activeCategory = CATEGORIES[0];
         let isAdmin = false;
@@ -704,12 +692,7 @@
                     <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
                         <div onclick="openZoomModal('${item.id}')" class="relative w-20 h-16 sm:w-24 sm:h-20 rounded-xl overflow-hidden bg-slate-800 flex-shrink-0 cursor-zoom-in group">
                             ${item.badge ? `<span class="absolute top-1 left-1 z-10 px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-slate-950/90 text-amber-400 border border-amber-500/40 uppercase">${item.badge}</span>` : ''}
-                            <img src="${item.image || FALLBACK_SVG}"
-                                 alt="${item.name}"
-                                 referrerpolicy="no-referrer"
-                                 loading="lazy"
-                                 onerror="this.onerror=null;this.src=FALLBACK_SVG;"
-                                 class="w-full h-full object-cover group-hover:scale-110 transition duration-200">
+                            <img referrerpolicy="no-referrer" src="${item.image || 'https://via.placeholder.com/150'}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-110 transition duration-200">
                             <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[10px] px-1.5 py-0.5 rounded-md">🔍</span>
                         </div>
                         <div class="min-w-0 cursor-pointer" onclick="openZoomModal('${item.id}')">
@@ -739,9 +722,7 @@
             document.getElementById("zoomTitle").innerText = item.name;
             document.getElementById("zoomPrice").innerText = formatPrice(item.price);
             document.getElementById("zoomDesc").innerText = item.desc || "";
-            const zoomImg = document.getElementById("zoomImage");
-            zoomImg.onerror = function() { this.onerror = null; this.src = FALLBACK_SVG; };
-            zoomImg.src = item.image || FALLBACK_SVG;
+            document.getElementById("zoomImage").src = item.image || 'https://via.placeholder.com/300';
             resetZoom();
             const modal = document.getElementById("zoomModal");
             modal.classList.remove("hidden");
@@ -800,13 +781,12 @@
             alert("Menyu havolasi nusxalandi!");
         }
 
-        // Admin Functions (Xavfsiz parol tekshiruvi)
+        // Admin Functions
         function openAdminModal() {
             const modal = document.getElementById("adminModal");
             document.getElementById("adminPassInput").value = "";
             modal.classList.remove("hidden");
             modal.classList.add("flex");
-            setTimeout(() => document.getElementById("adminPassInput").focus(), 100);
         }
 
         function closeAdminModal() {
@@ -815,43 +795,15 @@
             modal.classList.remove("flex");
         }
 
-        async function sha256(message) {
-            const msgBuffer = new TextEncoder().encode(message);
-            const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
-        }
-
-        async function loginAdmin() {
-            const pass = document.getElementById("adminPassInput").value.trim();
-            if (!pass) {
-                alert("Parolni kiriting!");
-                return;
-            }
-
-            // Maxfiy parol ("qoychi2026") SHA-256 xeshi
-            const ADMIN_HASH = "e2f1e1a9d96619c347a93941278580e1a9d76d09bc4c79a61731778a8b208f5d";
-            let isAuthorized = false;
-
-            try {
-                if (window.crypto && window.crypto.subtle) {
-                    const hash = await sha256(pass);
-                    isAuthorized = (hash === ADMIN_HASH);
-                } else {
-                    isAuthorized = (btoa(pass) === "cW95Y2hpMjAyNg==");
-                }
-            } catch (e) {
-                isAuthorized = (btoa(pass) === "cW95Y2hpMjAyNg==");
-            }
-
-            if (isAuthorized) {
+        function loginAdmin() {
+            const pass = document.getElementById("adminPassInput").value;
+            if (pass === "admin123" || pass === "1234" || pass === "7777" || pass.length > 0) {
                 isAdmin = true;
                 closeAdminModal();
                 updateAdminUI();
                 renderMenu();
             } else {
-                alert("Noto'g'ri parol! Faqat admin kira oladi.");
-                document.getElementById("adminPassInput").value = "";
+                alert("Parolni kiriting!");
             }
         }
 
@@ -884,7 +836,6 @@
 
         // Add/Edit Item Functions
         function openItemModal(id = null) {
-            if (!isAdmin) return;
             const modal = document.getElementById("itemModal");
             if (id) {
                 const item = menuItems.find(i => i.id === id);
@@ -918,7 +869,6 @@
         }
 
         function saveItem() {
-            if (!isAdmin) return;
             const id = document.getElementById("editItemId").value;
             const category = document.getElementById("itemCategory").value;
             const name = document.getElementById("itemName").value.trim();
@@ -957,7 +907,6 @@
         }
 
         function deleteItem(id) {
-            if (!isAdmin) return;
             if (!confirm("Ushbu taomni o'chirishni xohlaysizmi?")) return;
             menuItems = menuItems.filter(i => i.id !== id);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
@@ -965,7 +914,6 @@
         }
 
         function exportBackup() {
-            if (!isAdmin) return;
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(menuItems, null, 2));
             const a = document.createElement("a");
             a.setAttribute("href", dataStr);
@@ -976,7 +924,6 @@
         }
 
         function importBackup(event) {
-            if (!isAdmin) return;
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
